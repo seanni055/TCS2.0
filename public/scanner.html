@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Scanner - Rumah Penghulu</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        .camera-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            background: #000;
+            margin: 0 auto;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            flex-direction: column;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 2px dashed rgba(255, 255, 255, 0.5);
+            border-radius: var(--radius-md);
+            pointer-events: none;
+        }
+
+        .scanning .camera-overlay {
+            animation: pulse-border 1s infinite;
+            border-color: var(--color-accent);
+        }
+
+        @keyframes pulse-border {
+            0% {
+                border-color: rgba(255, 255, 255, 0.5);
+            }
+
+            50% {
+                border-color: var(--color-accent);
+                box-shadow: 0 0 20px var(--color-accent);
+            }
+
+            100% {
+                border-color: rgba(255, 255, 255, 0.5);
+            }
+        }
+
+        .result-card {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 2rem;
+            border-top-left-radius: 25px;
+            border-top-right-radius: 25px;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.1);
+            z-index: 200;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .result-card.slide-up {
+            transform: translateY(0);
+        }
+
+        .close-result {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <img src="rumah_penghulu_images/bwm_logo.png" alt="BWM Logo" class="header-corner-logo left">
+        <img src="rumah_penghulu_images/sime_darby_logo.png" alt="Sime Darby Logo" class="header-corner-logo right">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                AI Scanner
+            </a>
+            <button onclick="history.back()" class="nav-btn">Back</button>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top: 2rem; text-align: center;">
+        <p style="margin-bottom: 1rem; color: var(--color-text-light);">Align the artifact within the frame to identify.
+        </p>
+
+        <div id="camera-view" class="camera-container">
+            <video id="camera-feed" autoplay playsinline style="width: 100%; height: 100%; object-fit: cover;"></video>
+            <div class="camera-overlay"></div>
+            <div id="camera-error"
+                style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center;">
+                <p>Camera access denied or unavailable.</p>
+            </div>
+        </div>
+
+        <button id="detect-btn" class="btn-primary" style="margin-top: 2rem; min-width: 200px;">Identify Object</button>
+    </main>
+
+    <div id="scan-result" class="result-card">
+        <span class="close-result"
+            onclick="document.getElementById('scan-result').classList.remove('slide-up')">&times;</span>
+        <h3 style="color: var(--color-accent);">Object Identified</h3>
+        <div style="display: flex; gap: 15px; margin-top: 15px; align-items: center;">
+            <img src="https://placehold.co/100x100/B08D55/FFFFFF?text=Vase" style="border-radius: 4px;">
+            <div>
+                <h4>Antique Ming Vase</h4>
+                <p style="font-size: 0.9rem; color: var(--color-text-light);">Circa 19th Century. Ceremonial use.</p>
+            </div>
+        </div>
+        <button class="btn-secondary" style="margin-top: 15px; width: 100%;" onclick="alert('Saved to collection')">Save
+            to Collection</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@1.3.1/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
