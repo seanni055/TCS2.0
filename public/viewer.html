@@ -80,7 +80,7 @@
 
     <main class="container" style="padding-top: 2rem;">
         <div class="viewer-container">
-            <model-viewer src="models/Model_1.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate environment-image="neutral" style="width: 500px; height: 500px;"></model-viewer>
+            <model-viewer id="model-viewer" src="models/Model_1.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls auto-rotate environment-image="neutral" style="width: 500px; height: 500px;"></model-viewer>
         </div>
 
         <div class="card" style="margin-top: 2rem; text-align: center; border: none; box-shadow: none;">
@@ -93,6 +93,21 @@
     </main>
 
     <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const modelViewer = document.getElementById('model-viewer');
+            const urlParams = new URLSearchParams(window.location.search);
+            const modelName = urlParams.get('model');
+
+            if (modelName === 'sam-fong-powder.gltf') {
+                modelViewer.src = 'models/Model_1.glb';
+            } else if (modelName === 'labu-sayong.gltf') {
+                modelViewer.src = 'models/Model_2.glb';
+            } else if (modelName) {
+                modelViewer.src = `models/${modelName}`;
+            }
+        });
+    </script>
 </body>
 
 </html>
